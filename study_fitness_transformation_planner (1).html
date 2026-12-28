@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251f">
+<title>My Study + Fitness Planner</title>
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--ink:#17251f;--muted:#64736b;--green:#176b4a;--pale:#eaf4ec;--line:#e0e8e0;--blue:#eaf1fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#10251f,#176b4a);color:white;padding:25px 16px}
+.wrap{max-width:980px;margin:auto;padding:0 15px}.kicker{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.1;margin:8px 0}header p{color:#d9e9df;margin:0}
+nav{display:flex;gap:7px;overflow:auto;padding:13px 0;position:sticky;top:0;background:var(--bg);z-index:3}
+nav button{white-space:nowrap;background:#e5eee6;color:var(--green)}nav button.active{background:var(--green);color:white}
+main{padding-bottom:36px}.tab{display:none}.tab.active{display:block}
+.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 2px 9px #173a240a}
+h2{font-size:19px;margin:0 0 12px}.muted,.hint{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{margin:0}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+label{display:block;font-weight:650;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd8cc;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:70px}button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:var(--pale);color:var(--green)}button.warn{background:#fff0ed;color:#9c392b}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.progress{height:9px;border-radius:99px;background:#e7eee8;overflow:hidden;margin:9px 0}.progress>div{height:100%;width:0;background:var(--green)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);padding:9px;border-radius:10px;font-weight:500;margin:0;background:#fcfdfc}.check input{width:18px;margin:2px 0 0;accent-color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:650px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f5f8f5;color:#385447}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.daygrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.day{background:#f7faf7;border:1px solid var(--line);padding:10px;border-radius:11px}.day b{color:var(--green)}
+.entry{border-top:1px solid var(--line);padding:11px 0}.entry:first-child{border:0}.entry small{color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mile{background:#f5faf5;border:1px solid var(--line);padding:10px;border-radius:11px}.mile b{display:block;color:var(--green);font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.checks,.daygrid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="kicker">II ECE B · Personal planner</div><h1>My Study + Fitness Journey</h1><p>College timetable, focused study, healthy activity and daily progress — in one place.</p></div></header>
+<div class="wrap">
+<nav>
+<button class="active" data-tab="home">Dashboard</button><button data-tab="college">College timetable</button><button data-tab="daily">Daily planner</button><button data-tab="records">My records</button>
+</nav>
+<main>
+<section id="home" class="tab active">
+<div class="stats">
+<div class="stat"><small>Days to 18 June 2027</small><strong id="daysLeft">—</strong></div>
+<div class="stat"><small>Days recorded</small><strong id="logged">0</strong></div>
+<div class="stat"><small>Study hours recorded</small><strong id="studyHours">0</strong></div>
+</div>
+<div class="panel"><div class="row"><h2>Transformation timeline</h2><span class="muted" id="pctLabel">Journey</span></div><div class="progress"><div id="journey"></div></div>
+<div class="timeline"><div class="mile"><b>28 Dec 2026</b><span class="muted">Start</span></div><div class="mile"><b>1 Jun 2027</b><span class="muted">Progress review</span></div><div class="mile"><b>18 Jun 2027</b><span class="muted">Final review</span></div></div></div>
+<div class="panel"><h2>Suggested college-day routine</h2><div class="daygrid">
+<div class="day"><b>Before college</b><br>6:30–7:00 AM · Wake up, get ready and breakfast</div>
+<div class="day"><b>College</b><br>8:45 AM–4:40 PM · Classes, break and lunch</div>
+<div class="day"><b>After college</b><br>5:15–5:45 PM · Comfortable walk / planned workout</div>
+<div class="day"><b>Evening</b><br>6:30–7:30 PM · ECE revision / assignments</div>
+<div class="day"><b>Night</b><br>7:30–8:00 PM · Dinner and break</div>
+<div class="day"><b>Short exam prep</b><br>8:00–8:30 PM · Aptitude / English / reasoning or recap</div>
+</div><p class="hint">This is only a starting template. Change the times to fit your commute, family routine and assignment load. Protect adequate sleep; skip a workout or shorten study blocks when you need recovery.</p></div>
+<div class="panel"><h2>This week's balance</h2><p class="muted">Use the Daily Planner to record your movement and study. Consistency matters more than completing every item.</p><div class="actions"><button onclick="switchTab('daily')">Open daily planner</button><button class="secondary" onclick="switchTab('college')">View class timetable</button></div></div>
+</section>
+
+<section id="college" class="tab">
+<div class="panel"><h2>II ECE B — IV Semester timetable</h2><p class="muted">College: 8:45 AM–4:40 PM · Break: 10:45–11:00 AM · Lunch: 1:00–2:00 PM</p>
+<div class="tablewrap"><table><thead><tr><th>Day</th><th>8:45–9:45</th><th>9:45–10:45</th><th>11:00–12:00</th><th>12:00–1:00</th><th>2:00–3:00</th><th>3:00–3:50</th><th>3:50–4:40</th></tr></thead><tbody>
+<tr><th>Monday</th><td>TLW (L)</td><td>DSP (L)</td><td>EE-I (L)</td><td>ADC (L)</td><td>DBMS (L)</td><td colspan="2">MIC / ADC Lab (P)</td></tr>
+<tr><th>Tuesday</th><td>ADC (L)</td><td>DBMS (L)</td><td>CSD–Aptitude</td><td>DSP (T)</td><td colspan="2">BC (P)</td><td>CSD–Communication</td></tr>
+<tr><th>Wednesday</th><td>EE-I (L)</td><td>TLW (L)</td><td>DSP (P)</td><td>DSP (P)</td><td>ADC (L)</td><td>MIC (S)</td><td>LEI</td></tr>
+<tr><th>Thursday</th><td>DSP (L)</td><td>TLW (T)</td><td>DBMS (S)</td><td>EE-I (S)</td><td>MIC (L)</td><td>BC (P)</td><td>LIB</td></tr>
+<tr><th>Friday</th><td>DBMS (P)</td><td>DBMS (P)</td><td>MIC (L)</td><td>ADC (S)</td><td>TLW (S)</td><td colspan="2">ADC Lab / MIC (P)</td></tr>
+</tbody></table></div>
+<p class="hint">L = Lecture · T = Tutorial · P = Practical · S = Self-study. Please cross-check the Wednesday/Thursday/Friday practical and self-study labels with your department if any period has been revised.</p>
+</div>
+<div class="panel"><h2>Saturday schedule</h2><label for="sat">For this Saturday</label><select id="sat"><option value="unknown">Not confirmed yet</option><option value="college">College day</option><option value="leave">Leave / no college</option></select><p class="hint">You mentioned alternate Saturdays are holidays. Until the Academic Calendar arrives, choose the status for each Saturday manually. We'll add exact dates after you upload it.</p></div>
+<div class="panel"><h2>Subjects to track</h2><div class="checks" id="subjects">
+<label class="check"><input type="checkbox" value="Analog and Digital Communication">Analog and Digital Communication</label>
+<label class="check"><input type="checkbox" value="Transmission Lines and Waveguides">Transmission Lines and Waveguides</label>
+<label class="check"><input type="checkbox" value="Microcontrollers and its Interfacing">Microcontrollers and its Interfacing</label>
+<label class="check"><input type="checkbox" value="Digital Signal Processing">Digital Signal Processing</label>
+<label class="check"><input type="checkbox" value="Database Management Systems">Database Management Systems</label>
+<label class="check"><input type="checkbox" value="IoT in Robotics">IoT in Robotics</label>
+</div><p class="hint">Tick the subjects you revised today in the Daily Planner too; this list is a reference.</p></div>
+</section>
+
+<section id="daily" class="tab">
+<div class="panel"><h2>Daily planner & log</h2><label for="date">Date</label><input type="date" id="date">
+<h2 style="margin-top:16px">Movement and wellness</h2><div class="checks" id="fitness">
+<label class="check"><input type="checkbox" value="Warm-up">Warm-up</label><label class="check"><input type="checkbox" value="Walking">Walking</label>
+<label class="check"><input type="checkbox" value="Strength exercises">Gentle strength exercises</label><label class="check"><input type="checkbox" value="Mobility / stretching">Mobility / stretching</label>
+<label class="check"><input type="checkbox" value="Rest / recovery">Rest / recovery</label><label class="check"><input type="checkbox" value="Regular meals and water">Regular meals and water</label>
+</div>
+<label for="activeMins">Active minutes (optional)</label><input type="number" id="activeMins" min="0" max="600" placeholder="e.g. 20">
+<h2 style="margin-top:18px">Study tracker</h2><div class="checks" id="study">
+<label class="check"><input type="checkbox" value="ECE lecture revision">ECE lecture revision</label><label class="check"><input type="checkbox" value="Problem practice">Problem practice</label>
+<label class="check"><input type="checkbox" value="Lab / record work">Lab / record work</label><label class="check"><input type="checkbox" value="Assignment / notes">Assignment / notes</label>
+<label class="check"><input type="checkbox" value="Aptitude / reasoning">Aptitude / reasoning</label><label class="check"><input type="checkbox" value="English / current affairs">English / current affairs</label>
+</div>
+<label for="studyMins">Focused study minutes</label><input type="number" id="studyMins" min="0" max="1000" placeholder="e.g. 60">
+<label for="mainSubject">Main subject studied</label><select id="mainSubject"><option value="">Choose subject</option><option>Analog and Digital Communication</option><option>Transmission Lines and Waveguides</option><option>Microcontrollers and its Interfacing</option><option>Digital Signal Processing</option><option>Database Management Systems</option><option>IoT in Robotics</option><option>Other / exam preparation</option></select>
+<label for="tasks">Tomorrow's top 3 tasks</label><textarea id="tasks" placeholder="1. Revise DSP notes&#10;2. Complete lab record&#10;3. 20-minute walk"></textarea>
+<label for="reflection">How did today go?</label><textarea id="reflection" placeholder="What went well? What needs attention?"></textarea>
+<div class="actions"><button id="save">Save daily record</button><button class="secondary" id="clear">Clear form</button></div>
+<p class="hint">Exercise is for health, energy and strength—not punishment or appearance. Keep movement comfortable, take rest when needed and stop if you feel pain or unwell.</p>
+</div>
+</section>
+
+<section id="records" class="tab">
+<div class="panel"><div class="row"><h2>My saved records</h2><button class="secondary" id="export">Export backup</button></div><div id="history"><p class="muted">No daily records yet.</p></div></div>
+<div class="panel"><h2>Academic Calendar</h2><p class="muted">Not added yet. When your college releases it, upload it here in our chat. We can then update exam dates, holidays, internal assessments and assignment deadlines in this planner.</p></div>
+<div class="panel"><h2>Data and privacy</h2><p class="hint">Records are saved in this browser on this device only. They do not automatically sync between your phone and laptop. Use Export backup regularly. Clearing browser data may remove saved records.</p><button class="warn" id="delete">Delete all saved records</button></div>
+</section>
+</main></div>
+<script>
+const KEY='studyFitnessPlanner_v2', $=id=>document.getElementById(id);
+let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){records={}}
+const iso=d=>{let x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$('date').value=iso(new Date());
+function switchTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function vals(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value)}
+function setVals(id,arr){document.querySelectorAll('#'+id+' input').forEach(x=>x.checked=(arr||[]).includes(x.value))}
+function load(){let x=records[$('date').value]||{};setVals('fitness',x.fitness);setVals('study',x.study);$('activeMins').value=x.activeMins??'';$('studyMins').value=x.studyMins??'';$('mainSubject').value=x.mainSubject||'';$('tasks').value=x.tasks||'';$('reflection').value=x.reflection||''}
+$('date').addEventListener('change',load);
+$('save').addEventListener('click',()=>{let d=$('date').value;if(!d){alert('Choose a date first.');return}let a=Number($('activeMins').value||0),s=Number($('studyMins').value||0);if(a<0||a>600||s<0||s>1000){alert('Please check the minutes entered.');return}
+records[d]={fitness:vals('fitness'),study:vals('study'),activeMins:a,studyMins:s,mainSubject:$('mainSubject').value,tasks:$('tasks').value,reflection:$('reflection').value};localStorage.setItem(KEY,JSON.stringify(records));render();alert('Saved on this device.')});
+$('clear').addEventListener('click',()=>{setVals('fitness',[]);setVals('study',[]);['activeMins','studyMins','tasks','reflection'].forEach(id=>$(id).value='');$('mainSubject').value=''});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let keys=Object.keys(records).sort(),mins=keys.reduce((n,k)=>n+(+records[k].studyMins||0),0);$('logged').textContent=keys.length;$('studyHours').textContent=(mins/60).toFixed(1);
+let today=new Date(iso(new Date())+'T00:00:00'),start=new Date('2026-12-28T00:00:00'),end=new Date('2027-06-18T00:00:00');$('daysLeft').textContent=Math.max(0,Math.ceil((end-today)/86400000));let p=Math.max(0,Math.min(100,(today-start)/(end-start)*100));$('journey').style.width=p+'%';$('pctLabel').textContent=Math.round(p)+'% of timeline';
+let h=$('history');if(!keys.length){h.innerHTML='<p class="muted">No daily records yet.</p>';return}
+h.innerHTML=keys.reverse().map(k=>{let x=records[k],d=[(x.fitness||[]).join(', '),(x.study||[]).join(', '),x.activeMins?x.activeMins+' active min':'',x.studyMins?x.studyMins+' study min':'',x.mainSubject,x.tasks?'Tomorrow: '+x.tasks:'',x.reflection].filter(Boolean).join(' · ');return `<div class="entry"><div class="row"><b>${new Date(k+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</b><button class="secondary" data-edit="${k}">Edit</button></div><small>${esc(d||'No details entered')}</small></div>`}).join('');
+h.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{$('date').value=b.dataset.edit;load();switchTab('daily');window.scrollTo({top:0,behavior:'smooth'})})}
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='study-fitness-records.json';a.click();URL.revokeObjectURL(a.href)};
+$('delete').onclick=()=>{if(confirm('Delete all saved records from this browser?')){records={};localStorage.setItem(KEY,'{}');render();load()}};
+render();load();
+</script></body></html>
